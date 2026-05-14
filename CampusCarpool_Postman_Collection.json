@@ -1,0 +1,135 @@
+{
+  "info": {
+    "name": "Campus Carpooling API",
+    "_postman_id": "campus-carpooling-collection",
+    "description": "Complete API collection for Campus Carpooling System – ICA 03 (IT2234)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "BASE_URL", "value": "http://localhost:5000/api" },
+    { "key": "USER_ID", "value": "" },
+    { "key": "RIDE_ID", "value": "" },
+    { "key": "BOOKING_ID", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Register User (Driver)",
+          "request": {
+            "method": "POST", "url": "{{BASE_URL}}/users",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Kamal Perera\",\n  \"email\": \"kamal@student.ac.lk\",\n  \"phone\": \"0771234567\",\n  \"role\": \"driver\",\n  \"vehicleDetails\": {\n    \"model\": \"Toyota Axio\",\n    \"plateNumber\": \"CAB-1234\",\n    \"seats\": 4\n  }\n}" }
+          }
+        },
+        {
+          "name": "Register User (Passenger)",
+          "request": {
+            "method": "POST", "url": "{{BASE_URL}}/users",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Nimal Silva\",\n  \"email\": \"nimal@student.ac.lk\",\n  \"phone\": \"0779876543\",\n  \"role\": \"passenger\"\n}" }
+          }
+        },
+        {
+          "name": "Get All Users",
+          "request": { "method": "GET", "url": "{{BASE_URL}}/users" }
+        },
+        {
+          "name": "Get User By ID",
+          "request": { "method": "GET", "url": "{{BASE_URL}}/users/{{USER_ID}}" }
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "PUT", "url": "{{BASE_URL}}/users/{{USER_ID}}",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"phone\": \"0771111222\"\n}" }
+          }
+        },
+        {
+          "name": "Delete User",
+          "request": { "method": "DELETE", "url": "{{BASE_URL}}/users/{{USER_ID}}" }
+        }
+      ]
+    },
+    {
+      "name": "Rides",
+      "item": [
+        {
+          "name": "Post New Ride",
+          "request": {
+            "method": "POST", "url": "{{BASE_URL}}/rides",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"driver\": \"{{USER_ID}}\",\n  \"origin\": \"Nugegoda\",\n  \"destination\": \"NSBM Green University\",\n  \"date\": \"2025-06-20\",\n  \"time\": \"07:30\",\n  \"availableSeats\": 3,\n  \"pricePerSeat\": 150,\n  \"notes\": \"Will wait 5 minutes at Nugegoda junction\"\n}" }
+          }
+        },
+        {
+          "name": "Get All Rides",
+          "request": { "method": "GET", "url": "{{BASE_URL}}/rides" }
+        },
+        {
+          "name": "Get Active Rides",
+          "request": { "method": "GET", "url": "{{BASE_URL}}/rides?status=active" }
+        },
+        {
+          "name": "Search Rides by Origin",
+          "request": { "method": "GET", "url": "{{BASE_URL}}/rides?origin=Nugegoda" }
+        },
+        {
+          "name": "Search Rides by Destination + Date",
+          "request": { "method": "GET", "url": "{{BASE_URL}}/rides?destination=NSBM&date=2025-06-20" }
+        },
+        {
+          "name": "Get Ride By ID",
+          "request": { "method": "GET", "url": "{{BASE_URL}}/rides/{{RIDE_ID}}" }
+        },
+        {
+          "name": "Update Ride",
+          "request": {
+            "method": "PUT", "url": "{{BASE_URL}}/rides/{{RIDE_ID}}",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"pricePerSeat\": 200,\n  \"notes\": \"Updated: meeting at Nugegoda bus stop\"\n}" }
+          }
+        },
+        {
+          "name": "Delete Ride",
+          "request": { "method": "DELETE", "url": "{{BASE_URL}}/rides/{{RIDE_ID}}" }
+        }
+      ]
+    },
+    {
+      "name": "Bookings",
+      "item": [
+        {
+          "name": "Create Booking",
+          "request": {
+            "method": "POST", "url": "{{BASE_URL}}/bookings",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"ride\": \"{{RIDE_ID}}\",\n  \"passenger\": \"{{USER_ID}}\",\n  \"seatsBooked\": 1\n}" }
+          }
+        },
+        {
+          "name": "Get All Bookings",
+          "request": { "method": "GET", "url": "{{BASE_URL}}/bookings" }
+        },
+        {
+          "name": "Get Booking By ID",
+          "request": { "method": "GET", "url": "{{BASE_URL}}/bookings/{{BOOKING_ID}}" }
+        },
+        {
+          "name": "Update Booking Status",
+          "request": {
+            "method": "PUT", "url": "{{BASE_URL}}/bookings/{{BOOKING_ID}}",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"confirmed\"\n}" }
+          }
+        },
+        {
+          "name": "Cancel Booking (Delete)",
+          "request": { "method": "DELETE", "url": "{{BASE_URL}}/bookings/{{BOOKING_ID}}" }
+        }
+      ]
+    }
+  ]
+}
